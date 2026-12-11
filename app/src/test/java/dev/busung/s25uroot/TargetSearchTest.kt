@@ -12,6 +12,7 @@ class TargetSearchTest {
         displayName = "Galaxy S25 series",
         models = setOf("SM-S9360"),
         kernelVersions = setOf("6.6.98"),
+        flavor = KernelSuFlavor.KernelSu,
         exploit = RemoteArtifact("https://example.invalid/exploit", 1),
         kernelSu = RemoteArtifact("https://example.invalid/ksud", 1),
         sourceLabel = "Root-My-Galaxy-Payloads",
