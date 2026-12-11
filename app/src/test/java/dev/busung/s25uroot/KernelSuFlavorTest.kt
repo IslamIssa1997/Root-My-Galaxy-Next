@@ -19,17 +19,16 @@ import org.junit.Test
 class KernelSuFlavorTest {
 
     @Test
-    fun `a feed entry that names no flavour is KernelSU`() {
-        assertEquals(KernelSuFlavor.KernelSu, KernelSuFlavor.Default)
-        assertEquals("kernelsu", KernelSuFlavor.Default.id)
+    fun `a feed entry that names no flavour is KernelSU-Next`() {
+        assertEquals(KernelSuFlavor.KernelSuNext, KernelSuFlavor.Default)
+        assertEquals("kernelsu-next", KernelSuFlavor.Default.id)
     }
 
     @Test
     fun `an entry written before flavours existed still parses`() {
-        // Every one of the 21 published payloads looks like this, so it has to keep meaning KernelSU.
         val parsed = SupportManifest.parse(manifest("""{ "payloadId": "p", "displayName": "d", """))
 
-        assertEquals(KernelSuFlavor.KernelSu, parsed.targets.single().flavor)
+        assertEquals(KernelSuFlavor.KernelSuNext, parsed.targets.single().flavor)
     }
 
     @Test

@@ -65,6 +65,11 @@ enum class KernelSuFlavor(
      * already knows which is which.
      */
     @StringRes val summaryRes: Int,
+    /**
+     * Whether this flavour's chip and rows appear in the UI. Detection callsites still
+     * consider every entry so a previously-installed hidden flavour is still recognised.
+     */
+    val visible: Boolean = true,
 ) {
     KernelSu(
         id = "kernelsu",
@@ -74,6 +79,7 @@ enum class KernelSuFlavor(
         defaultManagerVersion = "3.3.1",
         defaultManagerAsset = "KernelSU_v3.3.1_32680-release.apk",
         summaryRes = R.string.flavor_kernelsu_summary,
+        visible = false,
     ),
     KernelSuNext(
         id = "kernelsu-next",
@@ -107,6 +113,7 @@ enum class KernelSuFlavor(
         defaultManagerAsset = "ReSukiSU_v4.2.0-rc3_35171-universal-release.apk",
         supportsDynamicManager = true,
         summaryRes = R.string.flavor_resukisu_summary,
+        visible = false,
     ),
     ;
 
@@ -125,7 +132,10 @@ enum class KernelSuFlavor(
 
     companion object {
         /** What a payload entry means when it does not declare a flavour. */
-        val Default = KernelSu
+        val Default = KernelSuNext
+
+        /** The entries the UI draws chips and rows for. Detection code still uses [entries]. */
+        val visibleEntries: List<KernelSuFlavor> = entries.filter { it.visible }
 
         /**
          * The flavour an id names, or null when it is not one this build knows.

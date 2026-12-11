@@ -7519,7 +7519,7 @@ private fun TargetSelectionSheet(
         catalog.profiles.filterNot { it.isTimerPayload() }
     }
     val catalogEntries = remember(dirtyFragProfiles, device) {
-        KernelSuFlavor.entries.associateWith { dirtyFragProfiles.resolveFor(device, it) }
+        KernelSuFlavor.visibleEntries.associateWith { dirtyFragProfiles.resolveFor(device, it) }
     }
     // Whether that resolution is an answer at all. An empty profile list means "no entry for this phone" only
     // when the sources were read: a sheet opened while they are still being read, or after a read that failed,
@@ -7634,7 +7634,7 @@ private fun TargetSelectionSheet(
                     selected = flavorFilter == null,
                     onClick = { flavorFilter = null },
                 )
-                KernelSuFlavor.entries.forEach { flavor ->
+                KernelSuFlavor.visibleEntries.forEach { flavor ->
                     FlavorFilterChip(
                         label = flavor.label,
                         selected = flavorFilter == flavor,
