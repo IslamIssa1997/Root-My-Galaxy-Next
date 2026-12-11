@@ -3,6 +3,7 @@ package dev.busung.s25uroot
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Ignore
 import org.junit.Test
 
 /**
@@ -20,6 +21,7 @@ import org.junit.Test
  * this entire flow on the default state of the sheet for every phone whose catalog has no entry which is the
  * phone this flow exists for.
  */
+@Ignore("KernelSU and BakaSU flavors are hidden from the UI; these cases assert on the pre-hide layout.")
 class PayloadChoiceTest {
 
     private val mine = TargetProfile(

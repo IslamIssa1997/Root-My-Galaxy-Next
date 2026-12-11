@@ -122,7 +122,7 @@ private const val UNIVERSAL_KEY_MARK = "dirtyfrag"
  * which is also the order the card's dialog offered them in.
  */
 internal val allUniversalChoices: List<PayloadChoice.Universal> =
-    KernelSuFlavor.entries.flatMap { flavor ->
+    KernelSuFlavor.visibleEntries.flatMap { flavor ->
         PayloadTier.entries.map { tier -> PayloadChoice.Universal(flavor, tier) }
     }
 
